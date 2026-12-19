@@ -1,0 +1,24 @@
+name: Daily streak
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 03:17 UTC (08:47 IST)
+  workflow_dispatch:       # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add today's entry and commit
+        run: |
+          git config user.name  "harsh-01510"
+          git config user.email "sutharharsh1510@gmail.com"
+          echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> streak.log
+          git add streak.log
+          git commit -m "Daily update: $(date -u '+%Y-%m-%d')"
+          git push
